@@ -9,7 +9,7 @@ function CampoBusca() {
 export default CampoBusca;
 ```
 
-2. Arquivo `src/App.js`
+2. Arquivo `src/App.js`:
 ```javascript
 import {
   Container,
