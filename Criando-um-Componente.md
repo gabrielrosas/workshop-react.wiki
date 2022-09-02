@@ -18,7 +18,7 @@ import {
 
 import './App.css';
 
-import CampoBusca from './Componentes/CampoBusca' // Adicionar
+import CampoBusca from './Componentes/CampoBusca' //Adicionar
 
 function App() {
   return (
