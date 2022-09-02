@@ -1,6 +1,6 @@
-1. Arquivo `src/Componentes/CampoBusca.js`:
+1. Arquivo `src/Componentes/PrimeiroComponente.js`:
 ```javascript
-function CampoBusca() {
+function PrimeiroComponente() {
     return (
         <div>Componente</div>
     )
@@ -18,14 +18,14 @@ import {
 
 import './App.css';
 
-import CampoBusca from './Componentes/CampoBusca' //Adicionar
+import PrimeiroComponente from './Componentes/PrimeiroComponente' //Adicionar
 
 function App() {
   return (
     <Container text className="containerPage">
       <Header as='h1'>Avaliação de Filmes</Header>
 
-      <CampoBusca/> {/* Adicionar */}
+      <PrimeiroComponente/> {/* Adicionar */}
     </Container>
   );
 }
