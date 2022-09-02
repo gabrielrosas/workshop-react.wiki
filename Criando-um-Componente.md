@@ -6,7 +6,7 @@ function PrimeiroComponente() {
     )
 }
 
-export default CampoBusca;
+export default PrimeiroComponente;
 ```
 
 2. Arquivo `src/App.js`:
