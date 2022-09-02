@@ -6,7 +6,7 @@ import {
 } from 'semantic-ui-react' //Adicionar
 
 function CampoBusca() {
-    // Alterar retorno do componente
+    //Alterar retorno do componente
     return (
         <Input action fluid placeholder='Busca...'>
             <input />
