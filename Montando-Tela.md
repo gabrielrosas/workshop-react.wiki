@@ -1,32 +1,49 @@
 ## Baixe o código inicial (opcional)
 Se você **NÃO** estiver continuando a etapa anterior, poderá baixar o código inicial desta etapa abaixo. Isso configura o diretório de forma que seja idêntico ao resultado da etapa anterior.
 
-`git checkout passando-propriedades`
+`git checkout montando-tela`
 
 Novamente, isso **NÃO** é necessário se você acabou de terminar a etapa anterior.
 
 ## Passos
 
+1. Arquivo: `src/Componentes/CampoBusca.js`
+```javascript
+import {
+    Button,
+    Input,
+} from 'semantic-ui-react'
 
-1. Arquivo: `src/Componentes/ItemFilme.js`
+function CampoBusca() {
+    
+    return (
+        <Input action fluid placeholder='Busca...'>
+            <input />
+            <Button content="Pesquisar" icon='search' />
+        </Input>
+    )
+}
+
+export default CampoBusca;
+```
+
+2. Arquivo: `src/Componentes/ItemFilme.js`
 ```javascript
 import {
     Button,
     Item,
 } from 'semantic-ui-react'
 
-// Recebendo as propriedades
-function ItemFilme({ imgUrl, titulo, ano }) {
+function ItemFilme() {
     return (
         <Item>
-            {/* Utilizando as propriedades recebidas na exibição do componente */}
             <Item.Image
                 size='tiny'
-                src= {imgUrl} 
+                src= "https://react.semantic-ui.com/images/wireframe/image.png"
             />
             <Item.Content>
-                <Item.Header>{titulo}</Item.Header>
-                <Item.Meta>Ano: {ano}</Item.Meta>
+                <Item.Header>Titulo</Item.Header>
+                <Item.Meta>Ano: 2022</Item.Meta>
                 <Item.Extra>
                     <Button.Group>
                         <Button icon="star outline" />
@@ -44,7 +61,7 @@ function ItemFilme({ imgUrl, titulo, ano }) {
 export default ItemFilme;
 ```
 
-2. Arquivo: `src/Componentes/ListaFilmes.js`
+3. Arquivo: `src/Componentes/ListaFilmes.js`
 ```javascript
 import {
     Item,
@@ -57,24 +74,10 @@ function ListaFilmes() {
     return (
         <Segment>
             <Item.Group divided>
-                {/* Passando os valores para as props de ItemFilme */}
-                <ItemFilme
-                    titulo="The Avengers"
-                    imgUrl="https://m.media-amazon.com/images/M/MV5BNDYxNjQyMjAtNTdiOS00NGYwLWFmNTAtNThmYjU5ZGI2YTI1XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_.jpg"
-                    ano="2012"
-                />
-                {/* Passando os valores para as props de ItemFilme */}
-                <ItemFilme
-                    titulo="Avengers: Endgame"
-                    imgUrl="https://m.media-amazon.com/images/M/MV5BMTc5MDE2ODcwNV5BMl5BanBnXkFtZTgwMzI2NzQ2NzM@._V1_.jpg"
-                    ano="2019"
-                />
-                {/* Passando os valores para as props de ItemFilme */}
-                <ItemFilme
-                    titulo="Avengers: Infinity War"
-                    imgUrl="https://m.media-amazon.com/images/M/MV5BMjMxNjY2MDU1OV5BMl5BanBnXkFtZTgwNzY1MTUwNTM@._V1_.jpg"
-                    ano="2018"
-                />
+                <ItemFilme/>
+                <ItemFilme/>
+                <ItemFilme/>
+                <ItemFilme/>
             </Item.Group>
         </Segment>
     )
@@ -82,3 +85,43 @@ function ListaFilmes() {
 
 export default ListaFilmes
 ```
+
+4. Arquivo: `src/App.js`
+```javascript
+import {
+  Container,
+  Header,
+  Divider
+} from 'semantic-ui-react'
+
+import './App.css';
+
+//Importar novos componentes
+import CampoBusca from './Componentes/CampoBusca';
+import ListaFilmes from './Componentes/ListaFilmes';
+
+function App() {
+  return (
+    <Container text className="containerPage">
+      <Header as='h1'>Avaliação de Filmes</Header>
+
+      {/* Renderizando novos componentes */}
+      <Divider/>
+      <CampoBusca/>
+      <Divider/>
+
+      {/* Renderizando novos componentes */}
+      <ListaFilmes/>
+    </Container>
+  );
+}
+
+export default App;
+```
+
+## Documentação
+* [`<Button/>`](https://react.semantic-ui.com/elements/button/)
+* [`<Input/>`](https://react.semantic-ui.com/elements/input/)
+* [`<Item/>`](https://react.semantic-ui.com/views/item/)
+* [`<Segment/>`](https://react.semantic-ui.com/elements/segment/)
+* [`<Divider/>`](https://react.semantic-ui.com/elements/divider/)
