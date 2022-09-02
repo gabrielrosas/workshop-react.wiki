@@ -124,4 +124,4 @@ export default App;
 * [`<Input/>`](https://react.semantic-ui.com/elements/input/)
 * [`<Item/>`](https://react.semantic-ui.com/views/item/)
 * [`<Segment/>`](https://react.semantic-ui.com/elements/segment/)
-* [`<Divider/>](https://react.semantic-ui.com/elements/divider/)
+* [`<Divider/>`](https://react.semantic-ui.com/elements/divider/)
