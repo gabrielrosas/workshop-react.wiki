@@ -18,14 +18,14 @@ import {
 
 import './App.css';
 
-import CampoBusca from './Componentes/CampoBusca' // Importe o novo componente
+import CampoBusca from './Componentes/CampoBusca' // Adicionar
 
 function App() {
   return (
     <Container text className="containerPage">
       <Header as='h1'>Avaliação de Filmes</Header>
 
-      <CampoBusca/> {/* Renderizando o novo componente */}
+      <CampoBusca/> {/* Adicionar */}
     </Container>
   );
 }
