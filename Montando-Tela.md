@@ -91,7 +91,7 @@ export default ListaFilmes
 import {
   Container,
   Header,
-  Divider
+  Divider, //Importar
 } from 'semantic-ui-react'
 
 import './App.css';
@@ -105,10 +105,12 @@ function App() {
     <Container text className="containerPage">
       <Header as='h1'>Avaliação de Filmes</Header>
 
+      {/* Adicionar campo de busca */}
       <Divider/>
       <CampoBusca/>
       <Divider/>
 
+      {/* Adicionar lista de filmes */}
       <ListaFilmes/>
     </Container>
   );
@@ -116,3 +118,10 @@ function App() {
 
 export default App;
 ```
+
+## Documentação
+* [`<Button/>`](https://react.semantic-ui.com/elements/button/)
+* [`<Input/>`](https://react.semantic-ui.com/elements/input/)
+* [`<Item/>`](https://react.semantic-ui.com/views/item/)
+* [`<Segment/>`](https://react.semantic-ui.com/elements/segment/)
+* [`<Divider/>](https://react.semantic-ui.com/elements/divider/)
