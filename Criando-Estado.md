@@ -40,7 +40,9 @@ const recordsMock = [{
 }]
 
 function App() {
-  const [loading, setLoading] = useState(false) //Criando estado
+  //Criando estados
+  const [loading, setLoading] = useState(false) 
+  const [records, setRecords] = useState([])
 
   //ccriando função base para a busca
   const search = (termo) => {
@@ -50,6 +52,7 @@ function App() {
 
       setTimeout(() => {
         setLoading(false)
+        setRecords(recordsMock)
       }, 2000)
     }
   }
@@ -68,7 +71,7 @@ function App() {
 
       <ListaFilmes 
         loading={loading}
-        records={recordsMock}
+        records={records}
       />
     </Container>
   );
@@ -118,6 +121,8 @@ import {
     Item,
     Segment,
     Placeholder,
+    Icon,
+    Header
 } from 'semantic-ui-react'
 
 import ItemFilme from './ItemFilme'
@@ -146,19 +151,32 @@ function ListaFilmes({ loading, records }) { //Recebendo novas propriedades
         )
     }
 
+    // validação de quantidade de registros
+    if(records.length > 0) {
+        return (
+            <Segment>
+                <Item.Group divided>
+                    {records.map((record) => (
+                        <ItemFilme
+                            key={record.id}
+                            imgUrl={record.imgUrl}
+                            titulo={record.titulo}
+                            ano={record.ano}
+                            id={record.id}
+                        />
+                    ))}
+                </Item.Group>
+            </Segment>
+        )
+    }
+
+    // retorno de mensagem
     return (
-        <Segment>
-            <Item.Group divided>
-                {records.map((record) => (
-                    <ItemFilme
-                        key={record.id}
-                        imgUrl={record.imgUrl}
-                        titulo={record.titulo}
-                        ano={record.ano}
-                        id={record.id}
-                    />
-                ))}
-            </Item.Group>
+        <Segment placeholder>
+          <Header icon>
+            <Icon name='video' />
+            Nenhum registro encontrado
+          </Header>
         </Segment>
     )
 }
@@ -225,4 +243,6 @@ export default ItemFilme;
 
 ## Documentação
 * [`<Placeholder/>`](https://react.semantic-ui.com/elements/placeholder/)
+* [`<Icon/>`](https://react.semantic-ui.com/elements/icon/)
+* [`<Header/>`](https://react.semantic-ui.com/elements/header/)
 * [`useState`](https://reactjs.org/docs/hooks-state.html)
