@@ -222,3 +222,7 @@ function ItemFilme({ imgUrl, titulo, ano }) {
 
 export default ItemFilme;
 ```
+
+## Documentação
+* [`<Placeholder/>`](https://react.semantic-ui.com/elements/placeholder/)
+* [`useState`](https://reactjs.org/docs/hooks-state.html)
