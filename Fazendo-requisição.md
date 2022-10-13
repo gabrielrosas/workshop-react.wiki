@@ -7,7 +7,7 @@ Novamente, isso **NÃO** é necessário se você acabou de terminar a etapa ante
 
 ## Passos
 
-1. Arquivo `.env`
+1. Arquivo `.env`,`.env.local`, `.env.developer`, etc
 ```
 
 REACT_APP_APIKEY=11111111
